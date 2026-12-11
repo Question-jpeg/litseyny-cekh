@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#171b19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Литейный цех">
+<title>Литейный цех · Версия 1.1.0</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main aria-label="Литейный цех">
+<div class="playfield"><canvas id="yard" aria-label="Поле фабрики"></canvas></div>
+<header class="hud"><div class="hud-economy"><div class="cash" id="cash"></div><button id="order-toggle" aria-expanded="false" aria-controls="order-panel">Заказы</button></div><div class="hud-controls"><button id="rotate">Выход →</button><button id="panel-toggle" aria-expanded="false" aria-controls="panel">Строительство</button></div></header><output id="belt-draw-info" hidden></output><section class="order" id="order-panel" aria-labelledby="orders-heading" hidden>
+<div class="row order-header"><h2 id="orders-heading">Заказы</h2><span id="order-total"></span></div>
+<p id="order-stage"></p><ul id="order-cards" class="order-cards"></ul><div class="inline-branches" id="order-branches"></div><p id="order-next" hidden></p><p id="orders-empty" hidden>Все заказы выполнены. Товары по-прежнему можно продавать через отгрузку.</p>
+</section>
+<div class="field-tools" role="group" aria-label="Инструменты на поле"><button type="button" id="field-belt" aria-pressed="false">Конвейер</button><button type="button" id="field-erase" aria-pressed="false">Демонтаж</button></div>
+<div id="fps-counter">— FPS</div><div class="yard-actions"><button id="game-toggle" aria-expanded="false" aria-controls="game-panel">Игра</button></div>
+<aside class="panel" id="panel" aria-label="Строительство" hidden>
+<div class="yard-expansion"><div class="row"><div><strong>Площадка</strong><small id="yard-size"></small></div><button type="button" id="expand">Расширить</button></div><output id="expand-feedback" aria-live="polite"></output></div>
+<div class="tools" id="tools"></div>
+<fieldset id="recipe-settings" hidden><legend>Что собирать</legend><div id="recipe-groups" class="recipe-groups" role="group" aria-label="Категории чертежей"></div><div class="recipe-cards" id="recipe-cards"></div><div id="recipe-composition" aria-live="polite"><div class="recipe-heading"><strong>Для сборки</strong><span id="recipe-fee"></span></div><ul class="ingredients" id="ingredients"></ul><div class="inline-branches" id="construction-branches"></div></div></fieldset><section id="machine-flow" aria-live="polite"><div class="recipe-heading"><strong id="machine-title"></strong><span id="machine-value"></span></div><p id="machine-action"></p><ul class="machine-products" id="machine-products"></ul></section><div class="junction-config" id="construction-junction" hidden></div><button id="place-tool">Поставить на поле</button></aside>
+<aside class="panel" id="inspector" aria-labelledby="inspector-title" hidden><header class="row"><strong id="inspector-title"></strong><button type="button" id="inspector-close">Закрыть</button></header><p id="inspector-action"></p><div id="meter-stats" hidden><div>Прошло за последние 60 секунд<strong id="meter-rate"></strong></div></div><div id="inspector-state"><strong id="inspector-state-title"></strong><small id="inspector-state-detail"></small></div><ul class="machine-products" id="inspector-products"></ul><div class="inline-branches" id="inspector-branches"></div><div class="junction-config" id="inspector-junction" hidden></div><div class="settings"><button type="button" id="inspector-turn"></button><button type="button" id="inspector-edit">Сменить чертёж</button></div></aside>
+<aside class="panel" id="game-panel" aria-label="Игра" hidden><div class="settings"><button id="pause">Пауза</button><button id="step">Один такт</button><button id="help-open" aria-haspopup="dialog">Как играть</button></div><p id="status" role="status"></p>
+<section id="saves" aria-labelledby="saves-heading"><h2 id="saves-heading">Сохранения</h2>
+<div class="settings"><button id="export-save">Экспорт JSON</button><button id="import-save">Загрузить JSON</button></div>
+<input type="file" id="save-file" accept=".json,application/json" hidden>
+<p id="save-status" role="status"></p>
+<div class="settings"><button id="reset">Новая игра</button></div></section><small class="game-version">Версия 1.1.0</small></aside><dialog id="help-dialog" aria-labelledby="help-heading"><h2 id="help-heading">Как играть</h2><p>Строй по клеткам. Стрелка показывает, куда оборудование отдаёт детали. Сборщик принимает детали с любой стороны и выпускает изделие по стрелке. У конвейера один вход. Чтобы объединить два потока, поставь сливатель. Отгрузка продаёт всё, что получает, и засчитывает товары в заказы текущего этапа. Когда все заказы этапа выполнены, открывается следующий.</p><p>Чтобы начать сборку моторов, поставь сборщик между двумя линиями. На одну подай листы из пресса, на другую — катушки из намотчика. Зелёная лампа горит при работе, жёлтая — при ожидании деталей, красная мигает при проблеме с выходом и горит постоянно, когда не хватает денег. Нажми на станок, чтобы узнать причину, увидеть рецепт или повернуть выход. У сборщика там же можно сменить чертёж. Детали при смене чертежа пропадают.</p><p>Добыча и обработка стоят денег. Если касса опустеет, платные операции ждут поступлений. Можно продать станки инструментом «Демонтаж» или начать заново.</p><form method="dialog"><button>Закрыть</button></form></dialog></main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
